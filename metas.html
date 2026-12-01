@@ -364,12 +364,12 @@ async function fetchSlaTransporte(){
 }
 
 /* ── Fetcher do Índice de Devolução ──
-   Lê SEMPRE o último mês disponível no devolucao.html (o card .month-card mais
-   recente que existir), não o mês do relógio. Assim funciona mesmo quando o
-   calendário já virou o mês mas o dado mais novo ainda é do mês anterior
-   (ex.: em agosto, o último fechamento publicado é "Julho · Parcial").
-   Fonte: cards .month-card.mc-jan … .mc-dez na visão geral.
-   Fallback: KPI de faturamento (.kpi-fat) na página do mês.  */
+   Lê SEMPRE o último mês disponível no devolucao.html. Em vez de depender da
+   classe do card (.mc-nov etc.) — que pode vir com a classe de outro mês por
+   erro de cópia na origem — pega o ÚLTIMO .month-card na ordem do documento
+   que tenha um % válido. Esse é sempre o mês mais recente publicado.
+   O nome do mês vem do texto do próprio card (.month-name), não da classe.
+   Fallback: KPI de faturamento (.kpi-fat) na página do mês do relógio.  */
 
 const MES_SLUG  = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const MES_NOME  = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho',
@@ -381,34 +381,38 @@ async function fetchDevolucao(){
   const html = await res.text();
   const doc = new DOMParser().parseFromString(html, 'text/html');
 
-  /* Descobre o último mês publicado: percorre jan→dez e guarda o card mais
-     recente que tiver um valor de % válido. */
-  let idxMes = -1, card = null, valor = null;
-  for(let i = 0; i < MES_SLUG.length; i++){
-    const c = doc.querySelector('.month-card.mc-' + MES_SLUG[i]);
-    if(!c) continue;
+  /* Último mês publicado = último .month-card (na ordem do DOM) com % válido.
+     Robusto a classe errada: não usa .mc-<mes>, usa a posição do card. */
+  let card = null, valor = null;
+  doc.querySelectorAll('.month-card').forEach(c => {
     const v = parseNum(c.querySelector('.month-pct')?.textContent || '');
-    if(v !== null){ idxMes = i; card = c; valor = v; }
-  }
+    if(v !== null){ card = c; valor = v; }   // guarda sempre o mais recente
+  });
 
-  let tag = card ? (card.querySelector('.month-tag')?.textContent?.trim() || '') : '';
+  let nomeMes = '';
+  let tag = '';
+  if(card){
+    nomeMes = (card.querySelector('.month-name')?.textContent || '')
+                .replace(/[·✅👍🔴🟡🟢].*$/, '').trim();   // "Novembro · Fechamento" → "Novembro"
+    tag = card.querySelector('.month-tag')?.textContent?.trim() || '';
+  }
 
   /* Fallback: se nenhum card tinha %, tenta o KPI da página do mês do relógio */
   if(valor === null){
-    idxMes = new Date().getMonth();
-    const pg = doc.getElementById('page-' + MES_SLUG[idxMes]);
+    const idx = new Date().getMonth();
+    const pg = doc.getElementById('page-' + MES_SLUG[idx]);
     if(pg){
       const fat = pg.querySelector('.kpi-fat');
       if(fat) valor = parseNum(fat.textContent || '');
     }
+    nomeMes = MES_NOME[idx] || nomeMes;
   }
 
   if(valor === null){
     throw new Error('Índice de devolução ainda não publicado');
   }
 
-  const nomeMes = MES_NOME[idxMes] || '';
-  /* Referência: usa a data do card ("até 26/07") quando existir */
+  /* Referência: usa a data do card ("até 26/11") quando existir */
   const dataMatch = tag.match(/(\d{2}\/\d{2})/);
   const referencia = dataMatch
     ? nomeMes + ' · até ' + dataMatch[1]
@@ -433,6 +437,9 @@ const CATEGORIAS_COM = ['COMP', 'GR', 'SALA', 'COZINHA'];
 /* Canais principais considerados no somatório da META (total).
    O detalhe continua mostrando todos os canais. */
 const CANAIS_PRINCIPAIS = ['SHOPEE', 'MAGALU', 'MERCADO LIVRE', 'MERCADO'];
+/* Canais ocultados na tabela de Meta por Marketplace (não entram na meta
+   e não são exibidos). Comparação por "contém" no nome em maiúsculas. */
+const CANAIS_OCULTOS = ['MADEIRA', 'VIA VAREJO', 'VIA', 'SITE', 'VENDA DIRETA'];
 let _comCache = null;
 
 function ehCanalPrincipal(nome){
@@ -535,7 +542,11 @@ async function fetchMetaMarketplace(){
     valor: fat,
     metaReal: meta,
     referencia: refMes + ' · meta = Shopee + Magalu + Mercado Livre (marcados "na meta")',
-    detalhes: porMkt.map(m => ({ nome: m.nome, fat: m.fat, meta: m.meta, principal: m.principal }))
+    /* Oculta canais que não entram na meta e não precisam ser exibidos:
+       Madeira, Via Varejo e Site / Venda Direta. Mantém os principais. */
+    detalhes: porMkt
+      .filter(m => !CANAIS_OCULTOS.some(o => (m.nome || '').toUpperCase().includes(o)))
+      .map(m => ({ nome: m.nome, fat: m.fat, meta: m.meta, principal: m.principal }))
   };
 }
 
@@ -853,12 +864,15 @@ function renderReputacao(r){
     return { erro:true };
   }
 
-  const linhas = r.canais.map(c =>
+  /* Reclame Aqui fica oculto na tabela (não é listado nem entra no cálculo). */
+  const canaisVisiveis = r.canais.filter(c => c.id !== 'reclameaqui');
+
+  const linhas = canaisVisiveis.map(c =>
     linhaReputacao(c.nome, c.valorTxt, c.status, c.verde, false)).join('');
 
   /* Meta geral: considera SOMENTE os marketplaces (Mercado Livre, Shopee, Magalu).
-     O Reclame Aqui continua listado, mas fica fora do cálculo do TOTAL. */
-  const canaisRegra = r.canais.filter(c => c.id !== 'reclameaqui');
+     O Reclame Aqui já está fora da lista visível e do cálculo do TOTAL. */
+  const canaisRegra = canaisVisiveis;
   const verdes = canaisRegra.filter(c => c.verde).length;
   const todosVerdes = canaisRegra.length > 0 && canaisRegra.every(c => c.verde);
 
@@ -870,7 +884,6 @@ function renderReputacao(r){
   if(sub) sub.textContent = (todosVerdes
     ? 'Todos os marketplaces em verde · meta geral atingida'
     : (canaisRegra.length - verdes) + ' marketplace(s) fora do verde · meta geral não atingida')
-    + ' · Reclame Aqui não entra no cálculo'
     + (r.atualizado ? ' · atualizado em ' + r.atualizado : '');
 
   return { atingiu: todosVerdes, erro:false };
