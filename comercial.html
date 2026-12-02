@@ -46,6 +46,9 @@ function showMonth(month, el) {
   if (month === 'nov' && typeof buildNovCharts === 'function' && !novChartsBuilt['visao']) {
     setTimeout(function(){ buildNovCharts('visao'); novChartsBuilt['visao'] = true; }, 50);
   }
+  if (month === 'dez' && typeof buildDezCharts === 'function' && !dezChartsBuilt['visao']) {
+    setTimeout(function(){ buildDezCharts('visao'); dezChartsBuilt['visao'] = true; }, 50);
+  }
 }
 
 // ══════════════════════════════════════════════
@@ -337,6 +340,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .month-btn.ago    { --accent: #22c55e; }
 .month-btn.out    { --accent: #f97316; }
 .month-btn.nov    { --accent: #f472b6; }
+.month-btn.dez    { --accent: #22d3ee; }
 .month-dashboard { display: none; }
 .month-dashboard.active { display: block; }
 @media(max-width:640px){ .month-selector { padding: 10px 16px 0; } .month-btn { padding: 8px 16px; font-size:.75rem; } }
@@ -423,6 +427,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
   <div class="month-btn set"          onclick="showMonth('set', this)">📅 Setembro 2026</div>
   <div class="month-btn out"          onclick="showMonth('out', this)">📅 Outubro 2026</div>
   <div class="month-btn nov"          onclick="showMonth('nov', this)">📅 Novembro 2026</div>
+  <div class="month-btn dez"          onclick="showMonth('dez', this)">📅 Dezembro 2026</div>
 </div>
 
 <!-- ═══════════════ MÊS: MARÇO 2026 ═══════════════ -->
@@ -6581,6 +6586,551 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 </div>
 
 </div>
+<!-- ═══════════════ MÊS: DEZEMBRO 2026 ═══════════════ -->
+<div class="month-dashboard" id="month-dez">
+
+<div class="header">
+  <div>
+    <h1>📊 Dashboard Vendas</h1>
+    <div class="header-sub" id="dez-hdr-periodo">Dezembro 2026 &middot; <strong style="color:var(--yellow)">PARCIAL</strong> &middot; faturamento <strong>01-01/12</strong> &middot; vendas <strong>01-01/12</strong> &middot; <strong style="color:var(--green)">7,12% da meta</strong> &middot; meta R$ 15,12M &middot; <strong>1 de 22 dias úteis</strong></div>
+  </div>
+  <div class="header-badges">
+    <span class="badge" style="color:var(--green)">1 dia &middot; R$ 1.076.451,25 &middot; <strong>7,12%</strong> de R$ 15,12M</span>
+    <span class="badge" style="color:var(--green)">A×A +468% &middot; projeção 220,70% da meta</span>
+  </div>
+</div>
+
+<div class="tabs" id="dez-tabs">
+  <div class="tab active" onclick="showDezPage('visao',event)">Visão Geral</div>
+  <div class="tab" onclick="showDezPage('marketplaces',event)">Marketplaces</div>
+  <div class="tab" onclick="showDezPage('categorias',event)">Categorias</div>
+  <div class="tab" onclick="showDezPage('diario',event)">Vendas Diárias</div>
+  <div class="tab" onclick="showDezPage('produtos',event)">Análise de Produtos</div>
+  <div class="tab" onclick="showDezPage('ads',event)">📣 ADS &amp; Afiliados</div>
+</div>
+<!-- ═══ DEZEMBRO: VISÃO GERAL ═══ -->
+<div class="page active" id="dez-page-visao">
+  <div class="kpi-strip">
+    <div class="kpi-card orange">
+      <div class="kpi-label">Faturamento &middot; 01-01/12</div>
+      <div class="kpi-value">R$ 1.076.451,25</div>
+      <div class="kpi-sub"><span class="kpi-pill pill-green">1 dia corrido</span> &middot; <strong>1º dia útil de 22</strong> — 25/12 é feriado nacional</div>
+    </div>
+    <div class="kpi-card" style="--c:var(--green)">
+      <div class="kpi-label">% Meta Mensal &middot; parcial</div>
+      <div class="kpi-value" style="color:var(--green)">7,12%</div>
+      <div class="kpi-sub">Meta <strong>R$ 15.120.363,00</strong> &middot; <span class="kpi-pill pill-green">régua de 1 dia útil: 4,55%</span> &middot; <strong>+2,57 p.p.</strong> de folga</div>
+    </div>
+    <div class="kpi-card" style="--c:var(--green)">
+      <div class="kpi-label">Projeção de Faturamento</div>
+      <div class="kpi-value" style="color:var(--green)">R$ 33,37M</div>
+      <div class="kpi-sub"><strong>220,70% da meta</strong> &middot; <span class="kpi-pill pill-green">realizado × 31 dias, como a origem calcula</span> &middot; tendência +120,70%</div>
+    </div>
+    <div class="kpi-card" style="--c:var(--green)">
+      <div class="kpi-label">Comparativo A×A &middot; 01/12</div>
+      <div class="kpi-value" style="color:var(--green)">+468%</div>
+      <div class="kpi-sub">2025: <strong>R$ 189.654,71</strong> → 2026: <strong>R$ 1.076.451,25</strong> <span class="kpi-pill">M×M sem base: 01/11 foi domingo sem faturamento</span></div>
+    </div>
+  </div>
+  <div class="section-title">Performance por Categoria — 01-01/12 &middot; metas de dezembro</div>
+  <div class="grid-3" style="grid-template-columns:repeat(4,1fr);">
+    <div class="chart-card" style="border-color:rgba(52,211,153,.45);background:linear-gradient(135deg,rgba(52,211,153,.05),transparent);">
+      <div class="chart-title">🛋️ Guarda-Roupa (GR)</div>
+      <div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--gr);margin-bottom:4px;">R$ 776,69K</div>
+      <div style="font-size:.76rem;color:var(--muted);margin-bottom:14px;">Meta: R$ 11.340.272,25 &middot; Faturado: <strong>R$ 776.685,86</strong></div>
+      <div class="prog-row"><div class="prog-label">Realizado</div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:6.85%;background:var(--gr);"></div></div><div class="prog-val" style="color:var(--green)">6,85%</div></div>
+      <div class="prog-row"><div class="prog-label">Mix do período</div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:72.15%;background:var(--gr);opacity:.55;"></div></div><div class="prog-val" style="color:var(--muted)">72,15%</div></div>
+      <div style="margin-top:12px;"><span class="tag tag-green">📊 72,15% do faturamento &middot; 75% da meta</span></div>
+      <div style="margin-top:8px;font-size:.7rem;color:var(--muted);">Projeção: <strong style="color:var(--green)">R$ 24.077.261,66</strong> &middot; tendência <strong>+112%</strong></div>
+    </div>
+    <div class="chart-card" style="border-color:rgba(129,140,248,.45);background:linear-gradient(135deg,rgba(129,140,248,.05),transparent);">
+      <div class="chart-title">🪞 Complementos (COMP)</div>
+      <div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--comp);margin-bottom:4px;">R$ 173,79K</div>
+      <div style="font-size:.76rem;color:var(--muted);margin-bottom:14px;">Meta: R$ 1.814.443,56 &middot; Faturado: <strong>R$ 173.789,52</strong></div>
+      <div class="prog-row"><div class="prog-label">Realizado</div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:9.58%;background:var(--comp);"></div></div><div class="prog-val" style="color:var(--green)">9,58%</div></div>
+      <div class="prog-row"><div class="prog-label">Mix do período</div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:16.14%;background:var(--comp);opacity:.55;"></div></div><div class="prog-val" style="color:var(--muted)">16,14%</div></div>
+      <div style="margin-top:12px;"><span class="tag tag-green">📊 16,14% do faturamento &middot; 12% da meta</span></div>
+      <div style="margin-top:8px;font-size:.7rem;color:var(--muted);">Projeção: <strong style="color:var(--green)">R$ 5.387.475,12</strong> &middot; tendência <strong>+197%</strong></div>
+    </div>
+    <div class="chart-card" style="border-color:rgba(251,113,133,.45);background:linear-gradient(135deg,rgba(251,113,133,.05),transparent);">
+      <div class="chart-title">🪑 Sala de Jantar (SALA)</div>
+      <div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--sala);margin-bottom:4px;">R$ 109,30K</div>
+      <div style="font-size:.76rem;color:var(--muted);margin-bottom:14px;">Meta: R$ 1.512.036,30 &middot; Faturado: <strong>R$ 109.295,82</strong></div>
+      <div class="prog-row"><div class="prog-label">Realizado</div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:7.23%;background:var(--sala);"></div></div><div class="prog-val" style="color:var(--green)">7,23%</div></div>
+      <div class="prog-row"><div class="prog-label">Mix do período</div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:10.15%;background:var(--sala);opacity:.55;"></div></div><div class="prog-val" style="color:var(--muted)">10,15%</div></div>
+      <div style="margin-top:12px;"><span class="tag tag-green">📊 10,15% do faturamento &middot; 10% da meta</span></div>
+      <div style="margin-top:8px;font-size:.7rem;color:var(--muted);">Projeção: <strong style="color:var(--green)">R$ 3.388.170,42</strong> &middot; tendência <strong>+124%</strong></div>
+    </div>
+    <div class="chart-card" style="border-color:rgba(245,158,11,.35);background:linear-gradient(135deg,rgba(245,158,11,.05),transparent);">
+      <div class="chart-title" style="color:#f59e0b;">🍳 Cozinha</div>
+      <div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:#f59e0b;margin-bottom:4px;">R$ 16,68K</div>
+      <div style="font-size:.76rem;color:var(--muted);margin-bottom:14px;">Meta: R$ 453.610,89 &middot; Faturado: <strong>R$ 16.680,05</strong></div>
+      <div class="prog-row"><div class="prog-label">Realizado</div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:3.68%;background:#f59e0b;"></div></div><div class="prog-val" style="color:var(--yellow)">3,68%</div></div>
+      <div class="prog-row"><div class="prog-label">Mix do período</div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:1.55%;background:#f59e0b;opacity:.55;"></div></div><div class="prog-val" style="color:var(--muted)">1,55%</div></div>
+      <div style="margin-top:12px;"><span class="tag tag-yellow">📈 1,55% do faturamento &middot; 3% da meta</span></div>
+      <div style="margin-top:8px;font-size:.7rem;color:var(--muted);">Projeção: <strong style="color:var(--green)">R$ 517.081,55</strong> &middot; tendência <strong>+13,99%</strong></div>
+    </div>
+  </div>
+
+  <div class="chart-card" style="margin-top:18px;margin-bottom:20px;overflow-x:auto;border-color:rgba(251,191,36,.35);background:linear-gradient(135deg,rgba(251,191,36,.04),transparent);">
+    <div class="chart-title" style="color:var(--yellow);">📌 Metas de dezembro vs novembro — régua menor e rateio por categoria refeito</div>
+    <div style="overflow-x:auto;">
+    <table class="data-table">
+      <thead><tr><th>Meta</th><th>Novembro</th><th>Dezembro</th><th style="text-align:center;">Δ</th><th style="text-align:center;">%% no mês</th></tr></thead>
+      <tbody>
+        <tr><td style=""><strong>Geral</strong></td><td style="color:var(--muted);">R$ 25.000.000,00</td><td style="">R$ 15.120.363,00</td><td style="text-align:center;"><span class="tag">▼ 39,5%</span></td><td style="text-align:center;"><span class="tag tag-green">7,12%</span></td></tr>
+        <tr><td style="">GR</td><td style="color:var(--muted);">R$ 18.750.000,00</td><td style="">R$ 11.340.272,25</td><td style="text-align:center;"><span class="tag">▼ 39,5%</span></td><td style="text-align:center;"><span class="tag tag-green">6,85%</span></td></tr>
+        <tr><td style="">COMP</td><td style="color:var(--muted);">R$ 3.000.000,00</td><td style="">R$ 1.814.443,56</td><td style="text-align:center;"><span class="tag">▼ 39,5%</span></td><td style="text-align:center;"><span class="tag tag-green">9,58%</span></td></tr>
+        <tr><td style="">SALA</td><td style="color:var(--muted);">R$ 2.500.000,00</td><td style="">R$ 1.512.036,30</td><td style="text-align:center;"><span class="tag">▼ 39,5%</span></td><td style="text-align:center;"><span class="tag tag-green">7,23%</span></td></tr>
+        <tr><td style=""><span style="color:#f59e0b">🍳 Cozinha</span></td><td style="color:var(--muted);">R$ 750.000,00</td><td style="">R$ 453.610,89</td><td style="text-align:center;"><span class="tag">▼ 39,5%</span></td><td style="text-align:center;"><span class="tag tag-yellow">3,68%</span></td></tr>
+        <tr><td style=" border-top:2px solid var(--border);"><strong style="color:var(--shopee)">Shopee</strong></td><td style="color:var(--muted); border-top:2px solid var(--border);">R$ 11.000.000,00</td><td style=" border-top:2px solid var(--border);">R$ 7.193.732,49</td><td style="text-align:center; border-top:2px solid var(--border);"><span class="tag">▼ 34,6%</span></td><td style="text-align:center; border-top:2px solid var(--border);"><span class="tag tag-green">9,19%</span></td></tr>
+        <tr><td style=""><strong style="color:var(--ml)">ML</strong></td><td style="color:var(--muted);">R$ 8.000.000,00</td><td style="">R$ 4.267.897,73</td><td style="text-align:center;"><span class="tag">▼ 46,7%</span></td><td style="text-align:center;"><span class="tag tag-red">0,76%</span></td></tr>
+        <tr><td style=""><strong style="color:var(--magalu)">Magalu</strong></td><td style="color:var(--muted);">R$ 6.000.000,00</td><td style="">R$ 3.658.732,78</td><td style="text-align:center;"><span class="tag">▼ 39,0%</span></td><td style="text-align:center;"><span class="tag tag-green">9,50%</span></td></tr>
+        <tr><td style=""><strong style="color:var(--via)">Via</strong></td><td style="color:var(--muted);">R$ 500.000,00</td><td style="">R$ 300.000,00</td><td style="text-align:center;"><span class="tag">▼ 40,0%</span></td><td style="text-align:center;"><span class="tag tag-green">6,95%</span></td></tr>
+        <tr><td style=""><strong style="color:var(--madeira)">Madeira</strong></td><td style="color:var(--muted);">R$ 150.000,00</td><td style="">R$ 100.000,00</td><td style="text-align:center;"><span class="tag">▼ 33,3%</span></td><td style="text-align:center;"><span class="tag tag-green">7,02%</span></td></tr>
+        <tr><td style=""><strong style="color:#06b6d4">Site</strong></td><td style="color:var(--muted);">R$ 50.000,00</td><td style="">R$ 50.000,00</td><td style="text-align:center;"><span class="tag">=</span></td><td style="text-align:center;"><span class="tag tag-yellow">3,46%</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+  <div class="axo-grid">
+    <div class="axo-card" style="border-color:rgba(34,211,238,.35);">
+      <div class="axo-label">Novembro fechado</div>
+      <div class="axo-val" style="color:var(--muted);">R$ 28.226.178,79</div>
+      <div style="font-size:.75rem;color:var(--muted);margin-top:4px;">novembro fechou em R$ 28.226.178,79 (112,90% da meta de R$ 25,00M)</div>
+    </div>
+    <div class="axo-card" style="border-color:rgba(34,211,238,.35);background:linear-gradient(135deg,rgba(34,211,238,.05),transparent);">
+      <div class="axo-label">Variação M×M &middot; 01/12 vs 01/11</div>
+      <div class="axo-val" style="color:var(--muted);">#DIV/0!</div>
+      <div style="font-size:.75rem;color:var(--muted);margin-top:4px;">01/11 caiu num domingo e fechou em R$ 0,00 — sem base de comparação</div>
+    </div>
+    <div class="axo-card" style="border-color:rgba(34,211,238,.35);background:linear-gradient(135deg,rgba(34,211,238,.05),transparent);">
+      <div class="axo-label">Variação A×A &middot; 01/12</div>
+      <div class="axo-val" style="color:var(--green);">▲ +468%</div>
+      <div style="font-size:.72rem;color:var(--muted);margin-top:4px;">Base de 2025: R$ 189.654,71 &middot; mesmo recorte 01/12 a 01/12</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="chart-card">
+      <div class="chart-title">📈 Faturamento por Categoria &middot; 01-01/12</div>
+      <div class="chart-wrap"><canvas id="dezCatChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">🛒 Faturamento por Marketplace &middot; 01-01/12</div>
+      <div class="chart-wrap"><canvas id="dezMktChart"></canvas></div>
+    </div>
+  </div>
+  <div class="section-title">🗺️ Representatividade por Estado — Dezembro 2026 (01-01/12)</div>
+  <div class="grid-2">
+    <div class="chart-card">
+      <div class="chart-title">Distribuição do faturamento por UF &middot; 01-01/12</div>
+      <div class="chart-wrap"><canvas id="dezEstadoChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Faturamento por estado (VLR LIQ PEDIDO) &middot; 01-01/12</div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr><th>Estado</th><th>Faturamento</th><th style="text-align:center;">%% do período</th><th style="text-align:center;">nov/26</th></tr></thead>
+          <tbody>
+            <tr>
+              <td style="border-left:3px solid #fb7185;padding-left:10px;"><strong>RJ</strong> <span style="color:var(--muted);font-size:.7rem;">Rio de Janeiro</span></td>
+              <td><strong>R$ 533.347,27</strong></td>
+              <td style="text-align:center;"><span class="tag tag-green">49,55%</span></td>
+              <td style="text-align:center;color:var(--muted)">26,70%</td>
+            </tr>
+            <tr>
+              <td style="border-left:3px solid #34d399;padding-left:10px;"><strong>MG</strong> <span style="color:var(--muted);font-size:.7rem;">Minas Gerais</span></td>
+              <td><strong>R$ 331.725,97</strong></td>
+              <td style="text-align:center;"><span class="tag tag-green">30,82%</span></td>
+              <td style="text-align:center;color:var(--muted)">32,12%</td>
+            </tr>
+            <tr>
+              <td style="border-left:3px solid #3b82f6;padding-left:10px;"><strong>SP</strong> <span style="color:var(--muted);font-size:.7rem;">São Paulo</span></td>
+              <td><strong>R$ 211.378,02</strong></td>
+              <td style="text-align:center;"><span class="tag tag-yellow">19,64%</span></td>
+              <td style="text-align:center;color:var(--muted)">35,85%</td>
+            </tr>
+            <tr style="opacity:.6;">
+              <td style="border-left:3px solid #f59e0b;padding-left:10px;"><strong style="color:var(--muted)">BA</strong> <span style="color:var(--muted);font-size:.7rem;">Bahia</span></td>
+              <td style="color:var(--muted)">R$ 0,00</td>
+              <td style="text-align:center;"><span class="tag">0,00%</span></td>
+              <td style="text-align:center;color:var(--muted)">5,33%</td>
+            </tr>
+            <tr class="total-row">
+              <td><strong>TOTAL com UF</strong></td>
+              <td><strong>R$ 1.076.451,26</strong></td>
+              <td style="text-align:center;"><strong>100%</strong></td>
+              <td style="text-align:center;"><strong>100%</strong></td>
+            </tr>
+            <tr class="total-row">
+              <td><strong>FATURAMENTO DO PERÍODO</strong></td>
+              <td><strong>R$ 1.076.451,25</strong></td>
+              <td style="text-align:center;"><strong>&mdash;</strong></td>
+              <td style="text-align:center;"><strong>&mdash;</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DEZEMBRO: MARKETPLACES ═══ -->
+<div class="page" id="dez-page-marketplaces">
+  <div class="section-title">Participação — 01-01/12</div>
+  <div class="grid-2">
+    <div class="chart-card">
+      <div class="chart-title">Distribuição do Faturamento — 01-01/12</div>
+      <div class="mkt-rows">
+        <div class="mkt-row"><div class="mkt-name" style="color:var(--shopee)">🟠 Shopee</div><div class="mkt-bar-bg"><div class="mkt-bar-fill" style="width:100.00%;background:var(--shopee);"></div></div><div class="mkt-val">R$ 661.172,18</div><div class="mkt-var"><span class="tag">61%</span></div></div>
+        <div class="mkt-row"><div class="mkt-name" style="color:var(--magalu)">🔵 Magalu</div><div class="mkt-bar-bg"><div class="mkt-bar-fill" style="width:52.57%;background:var(--magalu);"></div></div><div class="mkt-val">R$ 347.556,12</div><div class="mkt-var"><span class="tag">32%</span></div></div>
+        <div class="mkt-row"><div class="mkt-name" style="color:var(--ml)">🟡 Meili/ML</div><div class="mkt-bar-bg"><div class="mkt-bar-fill" style="width:4.89%;background:var(--ml);"></div></div><div class="mkt-val">R$ 32.310,63</div><div class="mkt-var"><span class="tag">3%</span></div></div>
+        <div class="mkt-row"><div class="mkt-name" style="color:var(--via)">🟣 Via Varejo</div><div class="mkt-bar-bg"><div class="mkt-bar-fill" style="width:3.15%;background:var(--via);"></div></div><div class="mkt-val">R$ 20.850,11</div><div class="mkt-var"><span class="tag">2%</span></div></div>
+        <div class="mkt-row"><div class="mkt-name" style="color:var(--madeira)">🟤 Madeira</div><div class="mkt-bar-bg"><div class="mkt-bar-fill" style="width:1.06%;background:var(--madeira);"></div></div><div class="mkt-val">R$ 7.018,04</div><div class="mkt-var"><span class="tag">0,7%</span></div></div>
+        <div class="mkt-row"><div class="mkt-name" style="color:var(--web)">⚪ Web Cont.</div><div class="mkt-bar-bg"><div class="mkt-bar-fill" style="width:0.88%;background:var(--web);"></div></div><div class="mkt-val">R$ 5.814,86</div><div class="mkt-var"><span class="tag">0,5%</span></div></div>
+        <div class="mkt-row"><div class="mkt-name" style="color:#06b6d4">🌐 Site/Direta</div><div class="mkt-bar-bg"><div class="mkt-bar-fill" style="width:0.26%;background:#06b6d4;"></div></div><div class="mkt-val">R$ 1.729,31</div><div class="mkt-var"><span class="tag">0,2%</span></div></div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">🛒 Faturado × Meta por canal</div>
+      <div class="chart-wrap"><canvas id="dezMktMetaChart"></canvas></div>
+    </div>
+  </div>
+  <div class="section-title">Detalhamento por Canal — Mês×Mês &middot; Ano×Ano &middot; Representatividade (01-01/12)</div>
+  <div class="chart-card" style="margin-bottom:20px;overflow-x:auto;">
+    <table class="data-table">
+      <thead>
+        <tr><th>Canal</th><th>Dezembro/26</th><th>Novembro/26 &middot; 01/11</th><th>Ano anterior</th><th style="text-align:center;">M×M</th><th style="text-align:center;">A×A</th><th>Projeção</th><th style="text-align:center;">Repres.</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="border-left:3px solid var(--shopee);padding-left:10px;"><strong style="color:var(--shopee)">🟠 Shopee</strong></td>
+          <td><strong>R$ 661.172,18</strong></td>
+          <td style="color:var(--muted)">R$ 0,00</td>
+          <td style="color:var(--muted)">R$ 100.047,99</td>
+          <td style="text-align:center;"><span class="tag" style="color:var(--muted)">#DIV/0!</span></td>
+          <td style="text-align:center;"><span class="tag tag-green">▲ +561%</span></td>
+          <td style="color:var(--green)">R$ 20.496.337,58</td>
+          <td style="text-align:center;"><span class="tag" style="background:rgba(56,189,248,.12);color:var(--accent);">61%</span></td>
+        </tr>
+        <tr>
+          <td style="border-left:3px solid var(--magalu);padding-left:10px;"><strong style="color:var(--magalu)">🔵 Magalu</strong></td>
+          <td><strong>R$ 347.556,12</strong></td>
+          <td style="color:var(--muted)">R$ 0,00</td>
+          <td style="color:var(--muted)">R$ 14.637,90</td>
+          <td style="text-align:center;"><span class="tag" style="color:var(--muted)">#DIV/0!</span></td>
+          <td style="text-align:center;"><span class="tag tag-green">▲ +2274%</span></td>
+          <td style="color:var(--green)">R$ 10.774.239,72</td>
+          <td style="text-align:center;"><span class="tag" style="background:rgba(56,189,248,.12);color:var(--accent);">32%</span></td>
+        </tr>
+        <tr>
+          <td style="border-left:3px solid var(--ml);padding-left:10px;"><strong style="color:var(--ml)">🟡 Meili/ML</strong></td>
+          <td><strong>R$ 32.310,63</strong></td>
+          <td style="color:var(--muted)">R$ 0,00</td>
+          <td style="color:var(--muted)">R$ 49.207,52</td>
+          <td style="text-align:center;"><span class="tag" style="color:var(--muted)">#DIV/0!</span></td>
+          <td style="text-align:center;"><span class="tag tag-red">▼ 34%</span></td>
+          <td style="color:var(--green)">R$ 1.001.629,53</td>
+          <td style="text-align:center;"><span class="tag" style="background:rgba(56,189,248,.12);color:var(--accent);">3%</span></td>
+        </tr>
+        <tr>
+          <td style="border-left:3px solid var(--via);padding-left:10px;"><strong style="color:var(--via)">🟣 Via Varejo</strong></td>
+          <td><strong>R$ 20.850,11</strong></td>
+          <td style="color:var(--muted)">R$ 0,00</td>
+          <td style="color:var(--muted)">R$ 6.614,99</td>
+          <td style="text-align:center;"><span class="tag" style="color:var(--muted)">#DIV/0!</span></td>
+          <td style="text-align:center;"><span class="tag tag-green">▲ +215%</span></td>
+          <td style="color:var(--green)">R$ 646.353,41</td>
+          <td style="text-align:center;"><span class="tag" style="background:rgba(56,189,248,.12);color:var(--accent);">2%</span></td>
+        </tr>
+        <tr>
+          <td style="border-left:3px solid var(--madeira);padding-left:10px;"><strong style="color:var(--madeira)">🟤 Madeira</strong></td>
+          <td><strong>R$ 7.018,04</strong></td>
+          <td style="color:var(--muted)">R$ 0,00</td>
+          <td style="color:var(--muted)">R$ 11.818,00</td>
+          <td style="text-align:center;"><span class="tag" style="color:var(--muted)">#DIV/0!</span></td>
+          <td style="text-align:center;"><span class="tag tag-red">▼ 41%</span></td>
+          <td style="color:var(--green)">R$ 217.559,24</td>
+          <td style="text-align:center;"><span class="tag" style="background:rgba(56,189,248,.12);color:var(--accent);">0,7%</span></td>
+        </tr>
+        <tr>
+          <td style="border-left:3px solid var(--web);padding-left:10px;"><strong style="color:var(--web)">⚪ Web Cont.</strong></td>
+          <td><strong>R$ 5.814,86</strong></td>
+          <td style="color:var(--muted)">R$ 0,00</td>
+          <td style="color:var(--muted)">R$ 975,03</td>
+          <td style="text-align:center;"><span class="tag" style="color:var(--muted)">#DIV/0!</span></td>
+          <td style="text-align:center;"><span class="tag tag-green">▲ +496%</span></td>
+          <td style="color:var(--green)">R$ 180.260,66</td>
+          <td style="text-align:center;"><span class="tag" style="background:rgba(56,189,248,.12);color:var(--accent);">0,5%</span></td>
+        </tr>
+        <tr>
+          <td style="border-left:3px solid #06b6d4;padding-left:10px;"><strong style="color:#06b6d4">🌐 Site/Direta</strong></td>
+          <td><strong>R$ 1.729,31</strong></td>
+          <td style="color:var(--muted)">R$ 0,00</td>
+          <td style="color:var(--muted)">&mdash;</td>
+          <td style="text-align:center;"><span class="tag" style="color:var(--muted)">#DIV/0!</span></td>
+          <td style="text-align:center;"><span class="tag" style="color:var(--muted)">#DIV/0!</span></td>
+          <td style="color:var(--green)">R$ 53.608,61</td>
+          <td style="text-align:center;"><span class="tag" style="background:rgba(56,189,248,.12);color:var(--accent);">0,2%</span></td>
+        </tr>
+        <tr class="total-row"><td><strong>TOTAL &middot; 7 canais</strong></td><td><strong>R$ 1.076.451,25</strong></td><td><strong>R$ 0,00</strong></td><td><strong>R$ 189.654,71</strong></td><td style="text-align:center;"><span class="tag" style="color:var(--muted)">#DIV/0!</span></td><td style="text-align:center;"><span class="tag tag-green">▲ +468%</span></td><td><strong style="color:var(--green)">R$ 33.369.988,75</strong></td><td style="text-align:center;"><strong>100%</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ DEZEMBRO: CATEGORIAS ═══ -->
+<div class="page" id="dez-page-categorias">
+  <div class="grid-2">
+    <div class="chart-card cat-mp-card" style="border-color:rgba(249,115,22,.35);">
+      <div class="chart-title" style="color:var(--shopee);">🟠 SHOPEE</div>
+      <div class="cat-mp-total">Dezembro &middot; 01-01/12: R$ 661.172,18</div>
+      <table class="data-table">
+        <thead><tr><th>Categoria</th><th>Faturado</th><th>Meta</th><th style="text-align:center;">%</th><th>Projeção</th></tr></thead>
+        <tbody>
+        <tr><td>COMP</td><td>R$ 143.255,89</td><td>R$ 863.247,90</td><td><span class="tag tag-green">16,59%</span></td><td>R$ 4.440.932,59</td></tr>
+        <tr><td>GR</td><td>R$ 423.342,92</td><td>R$ 5.395.299,37</td><td><span class="tag tag-green">7,85%</span></td><td>R$ 13.123.630,52</td></tr>
+        <tr><td>SALA</td><td>R$ 81.191,39</td><td>R$ 719.373,25</td><td><span class="tag tag-green">11,29%</span></td><td>R$ 2.516.933,09</td></tr>
+        <tr><td><span style="color:#f59e0b">🍳 COZINHA</span></td><td>R$ 13.381,98</td><td>R$ 215.811,97</td><td><span class="tag tag-green">6,20%</span></td><td>R$ 414.841,38</td></tr>
+        <tr class="total-row"><td>TOTAL</td><td>R$ 661.172,18</td><td>R$ 7.193.732,49</td><td><span class="tag tag-green">9,19%</span></td><td>R$ 20.496.337,58</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chart-card cat-mp-card" style="border-color:rgba(255,224,0,.3);">
+      <div class="chart-title" style="color:var(--ml);">🟡 MERCADO LIVRE</div>
+      <div class="cat-mp-total">Dezembro &middot; 01-01/12: R$ 32.310,63</div>
+      <table class="data-table">
+        <thead><tr><th>Categoria</th><th>Faturado</th><th>Meta</th><th style="text-align:center;">%</th><th>Projeção</th></tr></thead>
+        <tbody>
+        <tr><td>COMP</td><td>R$ 13.024,88</td><td>R$ 512.147,73</td><td><span class="tag tag-red">2,54%</span></td><td>R$ 403.771,28</td></tr>
+        <tr><td>GR</td><td>R$ 17.774,97</td><td>R$ 3.200.923,30</td><td><span class="tag tag-red">0,56%</span></td><td>R$ 551.024,07</td></tr>
+        <tr><td>SALA</td><td>R$ 910,39</td><td>R$ 426.789,77</td><td><span class="tag tag-red">0,21%</span></td><td>R$ 28.222,09</td></tr>
+        <tr><td><span style="color:#f59e0b">🍳 COZINHA</span></td><td>R$ 600,39</td><td>R$ 128.036,93</td><td><span class="tag tag-red">0,47%</span></td><td>R$ 18.612,09</td></tr>
+        <tr class="total-row"><td>TOTAL</td><td>R$ 32.310,63</td><td>R$ 4.267.897,73</td><td><span class="tag tag-red">0,76%</span></td><td>R$ 1.001.629,53</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chart-card cat-mp-card" style="border-color:rgba(0,134,255,.3);">
+      <div class="chart-title" style="color:var(--magalu);">🔵 MAGALU</div>
+      <div class="cat-mp-total">Dezembro &middot; 01-01/12: R$ 347.556,11</div>
+      <table class="data-table">
+        <thead><tr><th>Categoria</th><th>Faturado</th><th>Meta</th><th style="text-align:center;">%</th><th>Projeção</th></tr></thead>
+        <tbody>
+        <tr><td>COMP</td><td>R$ 9.924,21</td><td>R$ 439.047,93</td><td><span class="tag tag-red">2,26%</span></td><td>R$ 307.650,51</td></tr>
+        <tr><td>GR</td><td>R$ 308.934,28</td><td>R$ 2.744.049,59</td><td><span class="tag tag-green">11,26%</span></td><td>R$ 9.576.962,68</td></tr>
+        <tr><td>SALA</td><td>R$ 25.999,94</td><td>R$ 365.873,28</td><td><span class="tag tag-green">7,11%</span></td><td>R$ 805.998,14</td></tr>
+        <tr><td><span style="color:#f59e0b">🍳 COZINHA</span></td><td>R$ 2.697,68</td><td>R$ 109.761,98</td><td><span class="tag tag-red">2,46%</span></td><td>R$ 83.628,08</td></tr>
+        <tr class="total-row"><td>TOTAL</td><td>R$ 347.556,11</td><td>R$ 3.658.732,78</td><td><span class="tag tag-green">9,50%</span></td><td>R$ 10.774.239,41</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chart-card cat-mp-card" style="border-color:rgba(224,123,84,.3);">
+      <div class="chart-title" style="color:var(--madeira);">🟤 MADEIRA</div>
+      <div class="cat-mp-total">Dezembro &middot; 01-01/12: R$ 7.018,04</div>
+      <table class="data-table">
+        <thead><tr><th>Categoria</th><th>Faturado</th><th>Meta</th><th style="text-align:center;">%</th><th>Projeção</th></tr></thead>
+        <tbody>
+        <tr><td>COMP</td><td>R$ 3.681,56</td><td>R$ 12.000,00</td><td><span class="tag tag-green">30,68%</span></td><td>R$ 114.128,36</td></tr>
+        <tr><td>GR</td><td>R$ 3.336,48</td><td>R$ 75.000,00</td><td><span class="tag tag-yellow">4,45%</span></td><td>R$ 103.430,88</td></tr>
+        <tr><td>SALA</td><td>R$ 0,00</td><td>R$ 10.000,00</td><td><span class="tag tag-red">0,00%</span></td><td>&mdash;</td></tr>
+        <tr><td><span style="color:#f59e0b">🍳 COZINHA</span></td><td>R$ 0,00</td><td>R$ 3.000,00</td><td><span class="tag tag-red">0,00%</span></td><td>&mdash;</td></tr>
+        <tr class="total-row"><td>TOTAL</td><td>R$ 7.018,04</td><td>R$ 100.000,00</td><td><span class="tag tag-green">7,02%</span></td><td>R$ 217.559,24</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chart-card cat-mp-card" style="border-color:rgba(192,132,252,.3);">
+      <div class="chart-title" style="color:var(--via);">🟣 VIA VAREJO</div>
+      <div class="cat-mp-total">Dezembro &middot; 01-01/12: R$ 20.850,11</div>
+      <table class="data-table">
+        <thead><tr><th>Categoria</th><th>Faturado</th><th>Meta</th><th style="text-align:center;">%</th><th>Projeção</th></tr></thead>
+        <tbody>
+        <tr><td>COMP</td><td>R$ 2.329,50</td><td>R$ 36.000,00</td><td><span class="tag tag-green">6,47%</span></td><td>R$ 72.214,50</td></tr>
+        <tr><td>GR</td><td>R$ 17.326,51</td><td>R$ 225.000,00</td><td><span class="tag tag-green">7,70%</span></td><td>R$ 537.121,81</td></tr>
+        <tr><td>SALA</td><td>R$ 1.194,10</td><td>R$ 30.000,00</td><td><span class="tag tag-yellow">3,98%</span></td><td>R$ 37.017,10</td></tr>
+        <tr><td><span style="color:#f59e0b">🍳 COZINHA</span></td><td>R$ 0,00</td><td>R$ 9.000,00</td><td><span class="tag tag-red">0,00%</span></td><td>&mdash;</td></tr>
+        <tr class="total-row"><td>TOTAL</td><td>R$ 20.850,11</td><td>R$ 300.000,00</td><td><span class="tag tag-green">6,95%</span></td><td>R$ 646.353,41</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chart-card cat-mp-card" style="border-color:rgba(6,182,212,.3);">
+      <div class="chart-title" style="color:#06b6d4;">🌐 SITE / VENDA DIRETA</div>
+      <div class="cat-mp-total">Dezembro &middot; 01-01/12: R$ 1.729,31</div>
+      <table class="data-table">
+        <thead><tr><th>Categoria</th><th>Faturado</th><th>Meta</th><th style="text-align:center;">%</th><th>Projeção</th></tr></thead>
+        <tbody>
+        <tr><td>COMP</td><td>R$ 0,00</td><td>R$ 6.000,00</td><td><span class="tag tag-red">0,00%</span></td><td>&mdash;</td></tr>
+        <tr><td>GR</td><td>R$ 1.729,31</td><td>R$ 37.500,00</td><td><span class="tag tag-green">4,61%</span></td><td>R$ 53.608,61</td></tr>
+        <tr><td>SALA</td><td>R$ 0,00</td><td>R$ 5.000,00</td><td><span class="tag tag-red">0,00%</span></td><td>&mdash;</td></tr>
+        <tr><td><span style="color:#f59e0b">🍳 COZINHA</span></td><td>R$ 0,00</td><td>R$ 1.500,00</td><td><span class="tag tag-red">0,00%</span></td><td>&mdash;</td></tr>
+        <tr class="total-row"><td>TOTAL</td><td>R$ 1.729,31</td><td>R$ 50.000,00</td><td><span class="tag tag-yellow">3,46%</span></td><td>R$ 53.608,61</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <div class="chart-card" style="margin-top:18px;">
+    <div class="chart-title">📊 Fat. por Categoria — Todos Canais (01-01/12)</div>
+    <div class="chart-wrap"><canvas id="dezCatDetailChart"></canvas></div>
+  </div>
+</div>
+
+<!-- ═══ DEZEMBRO: VENDAS DIÁRIAS ═══ -->
+<div class="page" id="dez-page-diario">
+
+  <div class="kpi-strip">
+    <div class="kpi-card orange">
+      <div class="kpi-label">Total Vendas &middot; 01-01/12</div>
+      <div class="kpi-value">R$ 795.586,18</div>
+      <div class="kpi-sub">1 dia corrido <span class="kpi-pill">6 canais com movimento</span> &middot; média R$ 795.586,18/dia</div>
+    </div>
+    <div class="kpi-card" style="--c:var(--green)">
+      <div class="kpi-label">Melhor dia do período &middot; 01/12</div>
+      <div class="kpi-value" style="color:var(--green)">R$ 795,59K</div>
+      <div class="kpi-sub">único dia do recorte &middot; projeção de vendas do mês <strong>R$ 24.663.171,58</strong></div>
+    </div>
+    <div class="kpi-card" style="--c:var(--shopee)">
+      <div class="kpi-label">Melhor canal &middot; vendas</div>
+      <div class="kpi-value" style="color:var(--shopee)">R$ 334,59K</div>
+      <div class="kpi-sub">Shopee R$ 334.586,73 &middot; <strong>42,06% das vendas</strong> &middot; Meili R$ 260.923,65 (32,80%)</div>
+    </div>
+    <div class="kpi-card purple">
+      <div class="kpi-label">Vendas × Faturamento &middot; 01-01/12</div>
+      <div class="kpi-value" style="color:var(--yellow)">-26,09%</div>
+      <div class="kpi-sub">R$ 795.586,18 vendidos contra R$ 1.076.451,25 faturados <span class="kpi-pill">diferença de R$ 280.865,07</span></div>
+    </div>
+  </div>
+
+
+  <div class="chart-card" style="margin-bottom:24px;">
+    <div class="chart-title">📅 Vendas Diárias Gerais — Dezembro 2026 (01-01/12)</div>
+    <div style="position:relative;height:280px;"><canvas id="dezDailyChart"></canvas></div>
+  </div>
+
+  <div class="section-title">Detalhe Diário por Marketplace &middot; 01-01/12</div>
+  <div class="daily-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Dia</th>
+          <th style="color:var(--text)">Geral</th>
+          <th style="color:var(--shopee)">Shopee</th>
+          <th style="color:var(--ml)">Meili/ML</th>
+          <th style="color:var(--magalu)">Magalu</th>
+          <th style="color:var(--madeira)">Madeira</th>
+          <th style="color:var(--via)">Via</th>
+          <th style="color:var(--web)">Web</th>
+          <th style="color:#2dd4bf">Zema</th>
+          <th style="color:#84cc16">Amazon</th>
+        </tr>
+      </thead>
+      <tbody id="dezDailyTbody"></tbody>
+    </table>
+  </div>
+
+  <div class="section-title">📆 Vendas por Semana — Geral e por Marketplace</div>
+  <div class="kpi-strip" style="margin-bottom:14px;" id="dezWeekKpis"></div>
+
+  <div class="chart-card" style="margin-bottom:16px;overflow-x:auto;">
+    <div class="chart-title">🗓️ Consolidado semanal (segunda a domingo)</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Semana</th>
+          <th style="text-align:center;">Dias</th>
+          <th style="color:var(--text)">Geral</th>
+          <th style="color:var(--accent)">Média/dia</th>
+          <th style="color:var(--shopee)">Shopee</th>
+          <th style="color:var(--ml)">Meili/ML</th>
+          <th style="color:var(--magalu)">Magalu</th>
+          <th style="color:var(--madeira)">Madeira</th>
+          <th style="color:var(--via)">Via</th>
+          <th style="color:var(--web)">Web</th>
+          <th style="color:#2dd4bf">Zema</th>
+          <th style="color:#84cc16">Amazon</th>
+        </tr>
+      </thead>
+      <tbody id="dezWeeklyTbody"></tbody>
+    </table>
+    <div style="margin-top:10px;font-size:.72rem;color:var(--muted);line-height:1.5;" id="dezWeeklyNote"></div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:24px;">
+    <div class="chart-card">
+      <div class="chart-title">📊 Vendas Gerais por Semana &middot; com média diária</div>
+      <div class="chart-wrap"><canvas id="dezWeekChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">🛒 Composição por Marketplace &middot; por Semana</div>
+      <div class="chart-wrap"><canvas id="dezWeekMktChart"></canvas></div>
+    </div>
+  </div>
+  <div class="section-title">💰 Orçado × Realizado por Dia — 01-01/12</div>
+  <div class="kpi-strip" style="margin-bottom:14px;">
+    <div class="kpi-card orange">
+      <div class="kpi-label">Orçado &middot; 01-01/12</div>
+      <div class="kpi-value">R$ 504.012,10</div>
+      <div class="kpi-sub">1 × R$ 504.012,10 <span class="kpi-pill">a origem divide a meta de dezembro por 30 dias</span></div>
+    </div>
+    <div class="kpi-card" style="--c:var(--green)">
+      <div class="kpi-label">Realizado &middot; 01-01/12</div>
+      <div class="kpi-value" style="color:var(--green)">R$ 1.076.451,25</div>
+      <div class="kpi-sub">1º dia útil do mês &middot; <strong>terça-feira</strong> &middot; restam <strong>21 dias úteis</strong></div>
+    </div>
+    <div class="kpi-card" style="--c:var(--green)">
+      <div class="kpi-label">% do orçado corrido</div>
+      <div class="kpi-value" style="color:var(--green)">213,58%</div>
+      <div class="kpi-sub">R$ 572.439,15 acima do orçado do dia <span class="kpi-pill pill-green">7,12% da meta mensal</span></div>
+    </div>
+    <div class="kpi-card purple">
+      <div class="kpi-label">Dias faturados acima do orçado</div>
+      <div class="kpi-value" style="color:var(--green);">1 / 1</div>
+      <div class="kpi-sub"><strong>1 de 1 dia útil</strong> decorrido <span class="kpi-pill">22 dias úteis em dezembro &middot; 25/12 feriado nacional</span></div>
+    </div>
+  </div>
+  <div class="chart-card" style="overflow-x:auto;">
+    <table class="data-table">
+      <thead><tr><th>Dia</th><th>Orçado</th><th>Realizado</th><th style="text-align:center;">%</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr style="background:rgba(34,197,94,.07);"><td><strong>01/12</strong> <span style="color:var(--muted);font-size:.68rem;">(ter)</span></td><td>R$ 504.012,10</td><td><strong style="color:var(--green)">R$ 1.076.451,25</strong></td><td><span class="tag tag-green">213,6%</span></td><td><span class="tag tag-green">🚀 1º dia útil &middot; mais que o dobro da régua</span></td></tr>
+        <tr><td><strong>02 a 31/12</strong> <span style="color:var(--muted);font-size:.68rem;">(30 dias)</span></td><td>R$ 504.012,10 <span style="color:var(--muted);font-size:.68rem;">/ dia</span></td><td><span class="tag">aguardando</span></td><td><span class="tag">&mdash;</span></td><td><span class="tag">não faturado no corte</span></td></tr>
+        <tr class="total-row"><td><strong>TOTAL &middot; 01-01/12</strong></td><td><strong>R$ 504.012,10</strong></td><td><strong>R$ 1.076.451,25</strong></td><td><span class="tag tag-green">213,58%</span></td><td><span class="tag tag-green">7,12% da meta mensal de R$ 15.120.363,00</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ DEZEMBRO: ANÁLISE DE PRODUTOS ═══ -->
+<div class="page" id="dez-page-produtos">
+  <div class="section-title">📦 Análise de Produtos — Dezembro 2026</div>
+  <div class="chart-card" style="border-color:rgba(148,163,184,.3);">
+    <div style="padding:40px 0;text-align:center;color:var(--muted);font-size:.9rem;line-height:1.7;">
+      ⏳ <strong style="color:var(--yellow);font-size:1rem;">Dados em breve</strong><br>
+      <span style="font-size:.78rem;">Esta sub-aba receberá a análise de produtos de dezembro (Top 15 por faturamento, curva ABC e detalhamento por canal) quando os dados forem enviados.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DEZEMBRO: ADS &amp; AFILIADOS ═══ -->
+<div class="page" id="dez-page-ads">
+  <div class="section-title">📣 ADS &amp; Afiliados — Dezembro 2026</div>
+  <div class="chart-card" style="border-color:rgba(148,163,184,.3);">
+    <div style="padding:40px 0;text-align:center;color:var(--muted);font-size:.9rem;line-height:1.7;">
+      ⏳ <strong style="color:var(--yellow);font-size:1rem;">Dados em breve</strong><br>
+      <span style="font-size:.78rem;">Esta sub-aba receberá o investimento, as vendas, o ROAS e o ROI de ADS e Afiliados de cada marketplace quando os prints de dezembro forem enviados.</span>
+    </div>
+  </div>
+</div>
+
+</div>
+
+
 <div class="month-dashboard active" id="month-ytd">
 <div class="header" style="background:linear-gradient(135deg,rgba(56,189,248,.08),rgba(124,58,237,.05));border-color:rgba(56,189,248,.3);">
   <div>
@@ -7602,6 +8152,9 @@ function showMonth(month, el) {
   }
   if (month === 'nov' && typeof buildNovCharts === 'function' && !novChartsBuilt['visao']) {
     setTimeout(function(){ buildNovCharts('visao'); novChartsBuilt['visao'] = true; }, 50);
+  }
+  if (month === 'dez' && typeof buildDezCharts === 'function' && !dezChartsBuilt['visao']) {
+    setTimeout(function(){ buildDezCharts('visao'); dezChartsBuilt['visao'] = true; }, 50);
   }
 }
 
@@ -9764,6 +10317,284 @@ function buildNovCharts(page) {
       options: { responsive: true, maintainAspectRatio: false,
         plugins: { legend: legendCfg, tooltip: { callbacks: { label: ctx => ' ' + ctx.dataset.label + ': ' + (ctx.raw === null ? 'n/d' : ctx.raw.toFixed(2).replace('.', ',') + 'x') } } },
         scales: { x: { grid: gridCfg, ticks: tickCfg }, y: { grid: gridCfg, ticks: { ...tickCfg, callback: v => v + 'x' } } } }
+    });
+  }
+}
+
+
+// ══════════════════════════════
+// DEZEMBRO — TABS
+// ══════════════════════════════
+const dezChartsBuilt = {};
+function showDezPage(id, e) {
+  const dez = document.getElementById('month-dez');
+  dez.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  dez.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('dez-page-' + id).classList.add('active');
+  if (e && e.currentTarget) e.currentTarget.classList.add('active');
+  if (!dezChartsBuilt[id]) { buildDezCharts(id); dezChartsBuilt[id] = true; }
+}
+
+// Vendas Diarias Dezembro 2026 — parcial (01/12 · 1 dia)
+// A planilha de dezembro traz Geral, Shopee, Meili, Magalu, Madeira, Via e Web.
+// Nao ha coluna de Zema nem de Amazon neste recorte; os valores foram carregados
+// como vieram, por isso a soma dos seis canais (R$ 793.389,99) fica R$ 2.196,19
+// abaixo do Geral (R$ 795.586,18).
+const dezDaily = [
+  {d:'01/12', g:795586.18, sh:334586.73, me:260923.65, ma:173702.30, mad:3759.08, via:14353.09, web:6065.14, zem:0, amz:0},
+];
+
+const dezProjecao = {
+  g: 24663171.58, sh: 10372188.63, me: 8088633.15,
+  ma: 5384771.30, mad: 116531.48, via: 444945.79, web: 188019.34,
+  zem: 0, amz: 0
+};
+
+const dezDiasCanal = { sh: 1, me: 1, ma: 1, mad: 1, via: 1, web: 1, zem: 0, amz: 0 };
+
+const DEZ_MKT = [
+  { k:'sh',  nome:'Shopee',    cor:'#f97316' },
+  { k:'me',  nome:'Meili/ML',  cor:'#ffe000' },
+  { k:'ma',  nome:'Magalu',    cor:'#0086ff' },
+  { k:'mad', nome:'Madeira',   cor:'#e07b54' },
+  { k:'via', nome:'Via',       cor:'#c084fc' },
+  { k:'web', nome:'Web',       cor:'#64748b' },
+  { k:'zem', nome:'Zema',      cor:'#2dd4bf' },
+  { k:'amz', nome:'Amazon',    cor:'#84cc16' }
+];
+
+// 01/12/2026 cai numa terca-feira: a semana 1 vai de 01/12 a 06/12 (domingo).
+function dezSemanas() {
+  const bal = new Map();
+  dezDaily.forEach(r => {
+    const dia = parseInt(r.d.slice(0, 2), 10);
+    const wi = dia <= 6 ? 0 : 1 + Math.floor((dia - 7) / 7);
+    if (!bal.has(wi)) bal.set(wi, { dias: [], g: 0, sh: 0, me: 0, ma: 0, mad: 0, via: 0, web: 0, zem: 0, amz: 0 });
+    const b = bal.get(wi);
+    b.dias.push(dia);
+    b.g += r.g;
+    DEZ_MKT.forEach(m => { b[m.k] += r[m.k]; });
+  });
+  const pad = n => String(n).padStart(2, '0');
+  return [...bal.entries()].sort((a, b) => a[0] - b[0]).map(([wi, b]) => {
+    const ini = Math.min(...b.dias), fim = Math.max(...b.dias);
+    return Object.assign({}, b, {
+      label: 'Semana ' + (wi + 1),
+      periodo: pad(ini) + '/12 a ' + pad(fim) + '/12',
+      nd: b.dias.length,
+      parcial: b.dias.length < (wi === 0 ? 6 : 7),
+      media: b.g / b.dias.length
+    });
+  });
+}
+
+function renderDezSemanas() {
+  const tbody = document.getElementById('dezWeeklyTbody');
+  if (!tbody) return;
+  const S = dezSemanas();
+  const brl = v => v ? 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '\u2014';
+  tbody.innerHTML = '';
+
+  S.forEach((s, idx) => {
+    const tr = document.createElement('tr');
+    const varTxt = idx > 0
+      ? (() => { const d = (s.media / S[idx - 1].media - 1) * 100;
+                 const cls = d >= 0 ? 'tag-green' : 'tag-red';
+                 return ' <span class="tag ' + cls + '" style="font-size:.6rem;">' + (d >= 0 ? '\u25b2 +' : '\u25bc ') + d.toFixed(1).replace('.', ',') + '%</span>'; })()
+      : '';
+    tr.innerHTML =
+      '<td><strong>' + s.label + '</strong> <span style="color:var(--muted);font-size:.68rem;">' + s.periodo + '</span>' +
+        (s.parcial ? ' <span class="tag tag-yellow" style="font-size:.6rem;">parcial</span>' : '') + '</td>' +
+      '<td style="text-align:center;">' + s.nd + '</td>' +
+      '<td><strong>' + brl(s.g) + '</strong></td>' +
+      '<td style="color:var(--accent);">' + brl(s.media) + varTxt + '</td>' +
+      DEZ_MKT.map(m => '<td>' + brl(s[m.k]) + '</td>').join('');
+    tbody.appendChild(tr);
+  });
+
+  const tot = S.reduce((a, s) => {
+    a.g += s.g; a.nd += s.nd;
+    DEZ_MKT.forEach(m => { a[m.k] += s[m.k]; });
+    return a;
+  }, { g: 0, nd: 0, sh: 0, me: 0, ma: 0, mad: 0, via: 0, web: 0, zem: 0, amz: 0 });
+
+  const tr = document.createElement('tr');
+  tr.className = 'total-row';
+  tr.innerHTML = '<td><strong>TOTAL ' + S.length + (S.length === 1 ? ' SEMANA' : ' SEMANAS') + '</strong></td>' +
+    '<td style="text-align:center;"><strong>' + tot.nd + '</strong></td>' +
+    '<td><strong>' + brl(tot.g) + '</strong></td>' +
+    '<td style="color:var(--accent);"><strong>' + brl(tot.g / tot.nd) + '</strong></td>' +
+    DEZ_MKT.map(m => '<td><strong>' + brl(tot[m.k]) + '</strong></td>').join('');
+  tbody.appendChild(tr);
+
+  const kpis = document.getElementById('dezWeekKpis');
+  if (kpis) {
+    const cores = ['var(--comp)', 'var(--green)', 'var(--shopee)', 'var(--ml)', 'var(--magalu)'];
+    kpis.innerHTML = S.map((s, idx) => {
+      const lider = DEZ_MKT.slice().sort((a, b) => s[b.k] - s[a.k])[0];
+      const share = (s[lider.k] / s.g * 100).toFixed(1).replace('.', ',');
+      const dif = idx > 0 ? (s.media / S[idx - 1].media - 1) * 100 : null;
+      const pill = dif === null
+        ? '<span class="kpi-pill">base</span>'
+        : '<span class="kpi-pill ' + (dif >= 0 ? 'pill-green' : '') + '">' + (dif >= 0 ? '+' : '') + dif.toFixed(1).replace('.', ',') + '% m\u00e9d./dia</span>';
+      return '<div class="kpi-card" style="--c:' + cores[idx % cores.length] + '">' +
+        '<div class="kpi-label">' + s.label + ' \u00b7 ' + s.periodo + (s.parcial ? ' (parcial)' : '') + '</div>' +
+        '<div class="kpi-value" style="color:' + cores[idx % cores.length] + '">' + brl(s.g) + '</div>' +
+        '<div class="kpi-sub">' + s.nd + (s.nd === 1 ? ' dia \u00b7 ' : ' dias \u00b7 ') + brl(s.media) + '/dia \u00b7 ' + pill +
+        ' \u00b7 l\u00edder ' + lider.nome + ' (' + share + '%)</div></div>';
+    }).join('');
+  }
+
+  const nota = document.getElementById('dezWeeklyNote');
+  if (nota) { nota.innerHTML = ''; nota.style.display = 'none'; }
+}
+
+function renderDezDaily() {
+  const tbody = document.getElementById('dezDailyTbody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  const keys = ['sh','me','ma','mad','via','web','zem','amz'];
+  dezDaily.forEach(row => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><strong>${row.d}</strong></td><td>R$ ${row.g.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</td>` +
+      keys.map(k => `<td>${row[k] ? 'R$ ' + row[k].toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}) : '\u2014'}</td>`).join('');
+    tbody.appendChild(tr);
+  });
+  const totalDays = dezDaily.length;
+  const totals = keys.map(k => dezDaily.reduce((a,r)=>a+r[k],0));
+  const totalG = dezDaily.reduce((a,r)=>a+r.g,0);
+  const totalRow = document.createElement('tr');
+  totalRow.className = 'total-row';
+  totalRow.innerHTML = `<td><strong>TOTAL DO PER\u00cdODO \u00b7 ${totalDays} ${totalDays === 1 ? 'dia' : 'dias'}</strong></td><td><strong>R$ ${totalG.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</strong></td>` +
+    totals.map(t => `<td><strong>${t ? 'R$ ' + t.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}) : '\u2014'}</strong></td>`).join('');
+  tbody.appendChild(totalRow);
+  const daysWithSales = {};
+  keys.forEach(k => daysWithSales[k] = dezDiasCanal[k] || dezDaily.filter(r => r[k] > 0).length || 1);
+  const avgs = keys.map(k => totals[keys.indexOf(k)] / daysWithSales[k]);
+  const avgG = totalG / totalDays;
+  const mediaRow = document.createElement('tr');
+  mediaRow.style.background = 'rgba(56,189,248,.06)';
+  mediaRow.innerHTML = `<td><strong style="color:var(--accent)">M\u00c9DIA</strong></td><td><strong style="color:var(--accent)">R$ ${avgG.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</strong></td>` +
+    avgs.map(v => `<td style="color:var(--accent)"><strong>${v ? 'R$ ' + v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}) : '\u2014'}</strong></td>`).join('');
+  tbody.appendChild(mediaRow);
+  const projRow = document.createElement('tr');
+  projRow.style.background = 'rgba(34,197,94,.06)';
+  projRow.innerHTML = `<td><strong style="color:var(--green)">PROJE\u00c7\u00c3O</strong></td><td><strong style="color:var(--green)">R$ ${dezProjecao.g.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</strong></td>` +
+    keys.map(k => {
+      const v = dezProjecao[k];
+      return `<td style="color:var(--green)"><strong>${v ? 'R$ ' + v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}) : '\u2014'}</strong></td>`;
+    }).join('');
+  tbody.appendChild(projRow);
+}
+
+function buildDezCharts(page) {
+  if (page === 'visao') {
+    const ec = Chart.getChart(document.getElementById('dezCatChart')); if(ec) ec.destroy();
+    const em = Chart.getChart(document.getElementById('dezMktChart')); if(em) em.destroy();
+    const ee = Chart.getChart(document.getElementById('dezEstadoChart')); if(ee) ee.destroy();
+    new Chart(document.getElementById('dezCatChart'), {
+      type: 'doughnut',
+      data: { labels: ['GR', 'COMP', 'SALA', '🍳 Cozinha'],
+        datasets: [{ data: [776685.86, 173789.52, 109295.82, 16680.05],
+          backgroundColor: ['#34d399', '#818cf8', '#fb7185', '#f59e0b'], borderWidth: 2, borderColor: '#161d2e' }] },
+      options: { responsive: true, maintainAspectRatio: false,
+        plugins: { legend: legendCfg, tooltip: { callbacks: { label: ctx => ' R$ ' + (ctx.raw/1000).toFixed(1) + 'K' } } } }
+    });
+    new Chart(document.getElementById('dezMktChart'), {
+      type: 'bar',
+      data: { labels: ['Shopee', 'Magalu', 'Meili/ML', 'Via', 'Madeira', 'Web', 'Site'],
+        datasets: [{ data: [661172.18, 347556.12, 32310.63, 20850.11, 7018.04, 5814.86, 1729.31],
+          backgroundColor: ['#f97316', '#0086ff', '#ffe000', '#c084fc', '#e07b54', '#64748b', '#06b6d4'], borderRadius: 6, barThickness: 32 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+        scales: { x: { grid: gridCfg, ticks: tickCfg }, y: { grid: gridCfg, ticks: { ...tickCfg, callback: v => 'R$' + (v/1000).toFixed(0) + 'K' } } } }
+    });
+    new Chart(document.getElementById('dezEstadoChart'), {
+      type: 'pie',
+      data: { labels: ['RJ', 'MG', 'SP'],
+        datasets: [{ data: [533347.27, 331725.97, 211378.02],
+          backgroundColor: ['#fb7185', '#34d399', '#3b82f6'], borderWidth: 2, borderColor: '#161d2e' }] },
+      options: { responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { ...legendCfg, position: 'right' },
+          tooltip: { callbacks: { label: ctx => {
+            const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+            const pct = (ctx.raw / total * 100).toFixed(2);
+            const val = ctx.raw >= 1000000 ? 'R$ ' + (ctx.raw/1000000).toFixed(2) + 'M' : 'R$ ' + (ctx.raw/1000).toFixed(1) + 'K';
+            return ' ' + ctx.label + ': ' + val + ' (' + pct + '%)';
+          } } } } }
+    });
+  }
+  if (page === 'marketplaces') {
+    const em = Chart.getChart(document.getElementById('dezMktMetaChart')); if(em) em.destroy();
+    new Chart(document.getElementById('dezMktMetaChart'), {
+      type: 'bar',
+      data: { labels: ['Shopee', 'ML', 'Magalu', 'Via', 'Madeira', 'Site'],
+        datasets: [
+          { label: 'Faturado 01-01/12', data: [661172.18, 32310.63, 347556.11, 20850.11, 7018.04, 1729.31], backgroundColor: '#38bdf8', borderRadius: 5 },
+          { label: 'Meta dezembro', data: [7193732.49, 4267897.73, 3658732.78, 300000, 100000, 50000], backgroundColor: 'rgba(148,163,184,.28)', borderRadius: 5 }
+        ] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: legendCfg },
+        scales: { x: { grid: gridCfg, ticks: tickCfg }, y: { grid: gridCfg, ticks: { ...tickCfg, callback: v => 'R$' + (v/1000000).toFixed(1) + 'M' } } } }
+    });
+  }
+  if (page === 'categorias') {
+    const ed = Chart.getChart(document.getElementById('dezCatDetailChart')); if(ed) ed.destroy();
+    new Chart(document.getElementById('dezCatDetailChart'), {
+      type: 'bar',
+      data: { labels: ['Shopee', 'ML', 'Magalu', 'Madeira', 'Via'],
+        datasets: [
+          { label: 'GR',   data: [423342.92, 17774.97, 308934.28, 3336.48, 17326.51], backgroundColor: '#34d399', borderRadius: 4 },
+          { label: 'SALA', data: [81191.39, 910.39, 25999.94, 0, 1194.10], backgroundColor: '#fb7185', borderRadius: 4 },
+          { label: 'COMP', data: [143255.89, 13024.88, 9924.21, 3681.56, 2329.50], backgroundColor: '#818cf8', borderRadius: 4 },
+          { label: '🍳 Cozinha', data: [13381.98, 600.39, 2697.68, 0, 0], backgroundColor: '#f59e0b', borderRadius: 4 }
+        ] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: legendCfg },
+        scales: { x: { grid: gridCfg, ticks: tickCfg }, y: { grid: gridCfg, ticks: { ...tickCfg, callback: v => 'R$' + (v/1000).toFixed(0) + 'K' } } } }
+    });
+  }
+  if (page === 'diario') {
+    renderDezDaily();
+    renderDezSemanas();
+    const S = dezSemanas();
+    const brlTip = v => 'R$ ' + v.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+    const ew1 = Chart.getChart(document.getElementById('dezWeekChart')); if(ew1) ew1.destroy();
+    new Chart(document.getElementById('dezWeekChart'), {
+      type: 'bar',
+      data: { labels: S.map(s => s.label + ' (' + s.periodo + ')'),
+        datasets: [
+          { label: 'Total da semana', data: S.map(s => s.g), backgroundColor: 'rgba(56,189,248,.75)', borderRadius: 6, order: 2, yAxisID: 'y' },
+          { label: 'M\u00e9dia por dia', data: S.map(s => s.media), type: 'line', borderColor: '#34d399', borderWidth: 2, pointRadius: 5, pointBackgroundColor: '#34d399', fill: false, tension: .25, order: 1, yAxisID: 'y1' }
+        ] },
+      options: { responsive: true, maintainAspectRatio: false,
+        plugins: { legend: legendCfg, tooltip: { callbacks: { label: ctx => ' ' + ctx.dataset.label + ': ' + brlTip(ctx.raw) } } },
+        scales: {
+          x: { grid: gridCfg, ticks: { ...tickCfg, font: { size: 10 } } },
+          y: { position: 'left', grid: gridCfg, ticks: { ...tickCfg, callback: v => 'R$' + (v/1000).toFixed(0) + 'K' } },
+          y1: { position: 'right', grid: { display: false }, ticks: { ...tickCfg, callback: v => 'R$' + (v/1000).toFixed(0) + 'K' } }
+        } }
+    });
+    const ew2 = Chart.getChart(document.getElementById('dezWeekMktChart')); if(ew2) ew2.destroy();
+    new Chart(document.getElementById('dezWeekMktChart'), {
+      type: 'bar',
+      data: { labels: S.map(s => s.label),
+        datasets: DEZ_MKT.map(m => ({ label: m.nome, data: S.map(s => s[m.k]), backgroundColor: m.cor, borderRadius: 4 })) },
+      options: { responsive: true, maintainAspectRatio: false,
+        plugins: { legend: legendCfg, tooltip: { callbacks: { label: ctx => ' ' + ctx.dataset.label + ': ' + brlTip(ctx.raw) } } },
+        scales: {
+          x: { stacked: true, grid: gridCfg, ticks: tickCfg },
+          y: { stacked: true, grid: gridCfg, ticks: { ...tickCfg, callback: v => 'R$' + (v/1000).toFixed(0) + 'K' } }
+        } }
+    });
+    const ed = Chart.getChart(document.getElementById('dezDailyChart')); if(ed) ed.destroy();
+    const avg = dezDaily.reduce((a,r)=>a+r.g,0)/dezDaily.length;
+    new Chart(document.getElementById('dezDailyChart'), {
+      type: 'bar',
+      data: { labels: dezDaily.map(r=>r.d),
+        datasets: [
+          { label: 'Vendas Di\u00e1rias', data: dezDaily.map(r=>r.g), backgroundColor: 'rgba(34,197,94,.75)', borderRadius: 5, order: 2 },
+          { label: 'M\u00e9dia Di\u00e1ria', data: Array(dezDaily.length).fill(avg), type: 'line', borderColor: '#38bdf8', borderWidth: 2, borderDash: [6,4], pointRadius: 0, fill: false, order: 1 }
+        ] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: legendCfg },
+        scales: { x: { grid: gridCfg, ticks: tickCfg }, y: { grid: gridCfg, ticks: { ...tickCfg, callback: v => 'R$' + (v/1000).toFixed(0) + 'K' } } } }
     });
   }
 }
